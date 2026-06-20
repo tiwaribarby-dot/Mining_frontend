@@ -39,13 +39,3 @@ Final implementation, responsive adjustments, and testing were completed manuall
 Notes
 
 The public Figma file did not provide all original image assets, so placeholder images were used and can be replaced easily with production assets.
-
----
-
-Links
-
-Repository:
-[GitHub Repository Link]
-
-Live Demo:
-[Live URL]
