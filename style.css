@@ -1,0 +1,616 @@
+/* ==========================================================================
+   1. CORE STYLE SYSTEM LABELS & GLOBAL SETUP
+   ========================================================================== */
+:root {
+    --primary-teal: #007A87;
+    --dark-charcoal: #111111;
+    --light-gray: #F0F2F2;
+    --border-color: #E6E8E8;
+    --text-muted: #495057;
+    --live-red: #E23636;
+    --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-stack);
+    background-color: #ffffff;
+    color: var(--dark-charcoal);
+    padding: 24px;
+    -webkit-font-smoothing: antialiased;
+}
+
+.site-wrapper {
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+/* Accessibility screen-reader structural text block helper pattern */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.view-all, .view-all-link {
+    display: inline-block;
+    font-size: 0.82rem;
+    color: var(--primary-teal);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.view-all-link:hover, .view-all:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   2. FILTER NAVIGATION HORIZONTAL CONTROLS
+   ========================================================================== */
+.filter-bar {
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+}
+
+.filter-container {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    width: 100%;
+}
+
+.filter-list {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none; 
+}
+
+.filter-list::-webkit-scrollbar {
+    display: none; 
+}
+
+.menu-toggle {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    font-size: 1.1rem;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.filter-btn {
+    background: var(--light-gray);
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px; 
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--dark-charcoal);
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.filter-btn:hover { background: #E2E5E5; }
+.filter-btn.active { background: var(--primary-teal); color: white; }
+
+/* Filter Bar More Dropdown Trigger Section */
+.dropdown {
+    position: relative;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.dropdown-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: none;
+    position: absolute;
+    top: 110%;
+    left: 0;
+    background-color: #ffffff;
+    min-width: 140px;
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.1);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    z-index: 10;
+}
+
+.dropdown-menu a {
+    color: var(--dark-charcoal);
+    padding: 10px 16px;
+    text-decoration: none;
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.dropdown-menu a:hover { background-color: var(--light-gray); }
+.dropdown:hover .dropdown-menu { display: block; }
+
+/* ==========================================================================
+   3. DESIGN METRICS ELEMENT COMPONENT HEADERS & TIMELINE FLAGS
+   ========================================================================== */
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    border-bottom: 2px solid var(--dark-charcoal);
+    padding-bottom: 6px;
+}
+
+.section-header h2 {
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    font-weight: 800;
+}
+
+.badge {
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 2px;
+    color: white;
+}
+
+.badge-today { background-color: #000000; }
+.badge-live { background-color: var(--live-red); animation: pulse 2s infinite; }
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+/* ==========================================================================
+   4. CENTRAL PURE FLUID FIGMA 4-COLUMN TOPOGRAPHY GRID PANEL LAYOUT MAP
+   ========================================================================== */
+.dashboard-grid {
+    display: grid;
+    /* Enforces all 4 sections tightly aligned side-by-side on desktop viewports */
+    grid-template-columns: 280px 2.5fr 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 40px;
+    align-items: stretch;
+    width: 100%;
+}
+
+/* --- COLUMN 1: MOST READ SIDEBAR CONTAINER --- */
+.most-read-section {
+    border-right: 1px solid var(--border-color);
+    padding-right: 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+.trending-list { list-style: none; }
+.trending-item {
+    display: flex;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+.trending-item:last-child { border-bottom: none; }
+.trending-item .rank {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--primary-teal);
+    line-height: 1.1;
+}
+.trend-title {
+    font-size: 0.84rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--dark-charcoal);
+}
+.most-read-section .view-all { margin-top: auto; padding-top: 12px; }
+
+/* --- COLUMN 2: PRIMARY HERO CANVAS CONTAINER --- */
+.hero-feature {
+    width: 100%;
+    min-width: 0;
+}
+
+.hero-feature .hero-image-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 540px;
+    border-radius: 4px;
+    overflow: hidden;
+    background-color: var(--light-gray);
+}
+
+.hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.4) 75%, transparent 100%);
+    color: white;
+    padding: 40px 20px 20px 20px;
+}
+
+.hero-overlay h1 {
+    font-size: 1.9rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+    line-height: 1.25;
+}
+
+.hero-overlay p {
+    font-size: 0.88rem;
+    opacity: 0.92;
+    line-height: 1.45;
+}
+
+/* --- COLUMN 3: STACKED METRIC CARDS TRACK LAYER --- */
+.stacked-stories-column {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    justify-content: space-between;
+}
+
+.mini-card-thumb {
+    position: relative;
+    flex: 1;
+    min-height: 165px;
+    overflow: hidden;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.mini-card-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mini-card-thumb:hover img {
+    transform: scale(1.04);
+}
+
+.mini-card-caption {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    padding: 12px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: white;
+    background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 100%);
+    line-height: 1.35;
+}
+
+/* --- COLUMN 4: LIVE UPDATES FEED PANEL SIDEBAR --- */
+.live-feed-panel {
+    display: flex;
+    flex-direction: column;
+    padding-left: 4px;
+}
+
+.timeline-stream {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    padding-left: 42px;
+    margin-top: 8px;
+    flex: 1;
+}
+
+.timeline-stream::before {
+    content: '';
+    position: absolute;
+    left: 26px; top: 6px; bottom: 6px;
+    width: 1px;
+    background-color: var(--border-color);
+}
+
+.timeline-log {
+    position: relative;
+    margin-bottom: 14px;
+    font-size: 0.82rem;
+    line-height: 1.4;
+    font-weight: 600;
+}
+
+.timeline-log::before {
+    content: '';
+    position: absolute;
+    left: -20px; top: 4px;
+    width: 7px; height: 7px;
+    background-color: var(--live-red);
+    border-radius: 50%;
+    z-index: 2;
+}
+
+.log-time {
+    position: absolute;
+    left: -42px;
+    font-size: 0.75rem;
+    color: var(--live-red);
+    font-weight: 700;
+    width: 32px;
+    text-align: right;
+}
+
+.live-feed-panel .view-all { margin-top: auto; padding-top: 12px; }
+
+/* ==========================================================================
+   5. BOTTOM BRACKET SHOWCASE MULTI-CARD SUB-STACK GRIDS
+   ========================================================================== */
+.media-container {
+    display: grid;
+    grid-template-columns: 1.2fr 1.2fr 1.2fr 1fr;
+    gap: 20px;
+    border-top: 1px solid var(--border-color);
+    padding-top: 24px;
+    margin-top: 16px;
+}
+
+.media-column {
+    display: flex;
+    flex-direction: column;
+}
+
+.media-column-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex: 1;
+}
+
+.column-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    border-bottom: 2px solid var(--dark-charcoal);
+    padding-bottom: 6px;
+}
+
+.column-header h3 {
+    font-size: 0.85rem;
+    font-weight: 800;
+}
+
+.media-card-horizontal {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    align-self: stretch;
+}
+
+.media-card-horizontal img, .img-thumb-container {
+    width: 100px;
+    height: 75px;
+    object-fit: cover;
+    border-radius: 3px;
+    flex-shrink: 0;
+    position: relative;
+    background-color: var(--light-gray);
+}
+
+.video-play-indicator, .podcast-audio-indicator {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 74, 83, 0.85);
+    color: #ffffff;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem;
+    font-weight: bold;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+.video-play-indicator { padding-left: 2px; }
+
+.video-timestamp {
+    position: absolute;
+    bottom: 4px; right: 4px;
+    background: rgba(0,0,0,0.8);
+    color: #fff;
+    font-size: 0.6rem;
+    padding: 1px 4px;
+    border-radius: 2px;
+    font-weight: 700;
+}
+
+.card-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.card-meta {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.tag-gold {
+    color: white;
+    background: var(--primary-teal);
+    padding: 1px 5px;
+    border-radius: 2px;
+    font-size: 0.62rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.time-dot {
+    color: var(--text-muted);
+    font-weight: bold;
+}
+
+.card-content h4 {
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--dark-charcoal);
+}
+
+/* --- COLUMN D: AD SLOT RECTANGLE CONTAINER CAPS --- */
+.ad-slot-box {
+    display: flex;
+    flex-direction: column;
+}
+
+.ad-slot-box .ad-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 250px;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.ad-slot-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ad-tag {
+    position: absolute;
+    top: 8px; right: 8px;
+    background: rgba(17, 17, 17, 0.85);
+    color: #ffffff;
+    font-size: 0.58rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 2px;
+    letter-spacing: 0.03em;
+}
+
+.site-footer {
+    border-top: 1px solid var(--border-color);
+    padding: 24px 0;
+    margin-top: 40px;
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   6. RESPONSIVE ENGINE BREAKPOINTS (Clean Cascading System)
+   ========================================================================== */
+/* ==========================================================================
+   6. RESPONSIVE ENGINE BREAKPOINTS (Clean Cascading System)
+   ========================================================================== */
+@media (max-width: 1400px) {
+    .dashboard-grid {
+        /* Retains the perfect [Most Read][Hero Img] side-by-side alignment */
+        grid-template-columns: 260px 2.3fr 1fr 1fr;
+        gap: 16px;
+    }
+}
+
+@media (max-width: 1200px) {
+    .dashboard-grid {
+        /* Keeps Most Read and Hero Img on top row, drops smaller panels cleanly */
+        grid-template-columns: 240px 1.8fr;
+        gap: 20px;
+    }
+    
+    /* Pushes column 3 and column 4 down together to maintain clean horizontal top row */
+    .stacked-stories-column,
+    .live-feed-panel {
+        grid-column: span 2;
+    }
+    
+    .stacked-stories-column {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-top: 10px;
+    }
+
+    .live-feed-panel {
+        border-top: 1px solid var(--border-color);
+        padding-top: 20px;
+        margin-top: 10px;
+    }
+    
+    .media-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+}
+
+@media (max-width: 992px) {
+    .dashboard-grid {
+        /* For mid-size tablets, keeps Most Read and Hero side-by-side still */
+        grid-template-columns: 220px 1fr;
+    }
+    
+    .stacked-stories-column,
+    .live-feed-panel {
+        grid-column: span 2;
+    }
+    
+    .hero-feature .hero-image-wrapper {
+        min-height: 440px; /* Maintains balanced proportions next to text log */
+    }
+}
+
+@media (max-width: 768px) {
+    body { padding: 16px; }
+    
+    .dashboard-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+    }
+    
+    /* Mobile Priority: Shows Hero Img first, then updates, and Most Read at bottom */
+    .hero-feature { order: 1; }
+    .stacked-stories-column { order: 2; grid-template-columns: 1fr; display: flex; }
+    .live-feed-panel { order: 3; }
+    .most-read-section { 
+        order: 4; 
+        border-top: 1px solid var(--border-color); 
+        border-right: none;
+        padding-right: 0;
+        padding-top: 20px; 
+    }
+    
+    .hero-feature .hero-image-wrapper { min-height: 320px; }
+    .hero-overlay h1 { font-size: 1.45rem; }
+    
+    .media-container { grid-template-columns: 1fr; gap: 28px; }
+    .ad-slot-box .ad-wrapper { min-height: 180px; }
+}
